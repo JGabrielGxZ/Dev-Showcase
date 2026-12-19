@@ -12,7 +12,8 @@
             try {
                 $sql = "INSERT INTO usuario(nome, nickname, email, senha) VALUES (?, ?, ?, ?)";
                 $stmt = $this->conn->prepare($sql);
-                return $stmt->execute([$nome, $nickname, $email, $senha]);
+                $senhaHash = password_hash($senha, PASSWORD_DEFAULT);
+                return $stmt->execute([$nome, $nickname, $email, $senhaHash]);
             } catch (PDOException $e) {
                 error_log("ERRO: X002 (Cadastro): " . $e->getMessage());
                 return false;
