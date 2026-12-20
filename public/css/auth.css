@@ -47,3 +47,8 @@ a:hover{text-decoration:underline}
   .brand{padding:1.2rem 1.5rem;gap:0}
   .brand h2,.brand p,.mini{display:none}
 }
+
+/* Campo com erro */
+.field.invalido span{color:var(--red)}
+.field.invalido input{border-color:var(--red);background:#FFF8F8}
+.field.invalido input:focus{border-color:var(--red);box-shadow:0 0 0 4px rgba(198,40,40,.15)}

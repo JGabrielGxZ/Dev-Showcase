@@ -20,5 +20,19 @@
             }
 
         }
+
+        public function nicknameExiste($nickname) {
+            $sql = "SELECT id FROM usuario WHERE nickname = ?";
+            $stmt = $this->conn->prepare($sql);
+            $stmt->execute([$nickname]);
+            return $stmt->fetch() !== false;
+        }
+
+        public function emailExiste($email) {
+            $sql = "SELECT id FROM usuario WHERE email = ?";
+            $stmt = $this->conn->prepare($sql);
+            $stmt->execute([$email]);
+            return $stmt->fetch() !== false;
+        }
     }
 ?>

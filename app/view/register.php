@@ -1,4 +1,16 @@
-<?php if (session_status() === PHP_SESSION_NONE) session_start(); ?>
+<?php
+    if (session_status() === PHP_SESSION_NONE) session_start();
+
+    // Lê o que o Controller deixou na sessão e já limpa, para aparecer uma vez só
+    $erro      = $_SESSION['erro'] ?? '';
+    $campoErro = $_SESSION['campo_erro'] ?? '';
+    $antigo    = $_SESSION['antigo'] ?? [];
+    unset($_SESSION['erro'], $_SESSION['campo_erro'], $_SESSION['antigo']);
+
+    // Funções pequenas para o HTML ficar limpo
+    function valor($antigo, $campo) { return htmlspecialchars($antigo[$campo] ?? ''); }
+    function classeErro($campoErro, $campo) { return $campoErro === $campo ? ' invalido' : ''; }
+?>
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -30,31 +42,30 @@
             <h1>Crie sua conta</h1>
             <p class="lead">É rápido e fácil. Em poucos minutos você publica seu primeiro projeto.</p>
 
-            <?php if (!empty($_SESSION['erro'])): ?>
-                <div class="alerta alerta-erro" role="alert"><?= htmlspecialchars($_SESSION['erro']) ?></div>
-                <?php unset($_SESSION['erro']); ?>
+            <?php if ($erro !== ''): ?>
+                <div class="alerta alerta-erro" role="alert"><?= htmlspecialchars($erro) ?></div>
             <?php endif; ?>
 
-            <label class="field">
+            <label class="field<?= classeErro($campoErro, 'nome') ?>">
                 <span>Nome completo</span>
-                <input type="text" name="nome" id="nome" placeholder="Ana Lima" required>
+                <input type="text" name="nome" id="nome" <?= $campoErro === 'nome' ? 'autofocus' : '' ?> placeholder="Ana Lima" value="<?= valor($antigo, 'nome') ?>" required>
             </label>
-            <label class="field">
+            <label class="field<?= classeErro($campoErro, 'nickname') ?>">
                 <span>Nome de usuário</span>
-                <input type="text" name="nickname" id="nickname" placeholder="ana-lima" required>
+                <input type="text" name="nickname" id="nickname" <?= $campoErro === 'nickname' ? 'autofocus' : '' ?> placeholder="ana-lima" value="<?= valor($antigo, 'nickname') ?>" required>
             </label>
-            <label class="field">
+            <label class="field<?= classeErro($campoErro, 'email') ?>">
                 <span>E-mail</span>
-                <input type="email" name="email" id="email" placeholder="ana@email.com" required>
+                <input type="email" name="email" id="email" <?= $campoErro === 'email' ? 'autofocus' : '' ?> placeholder="ana@email.com" value="<?= valor($antigo, 'email') ?>" required>
             </label>
-            <label class="field">
+            <label class="field<?= classeErro($campoErro, 'senha') ?>">
                 <span>Senha</span>
-                <input type="password" name="senha" id="senha" required minlength="8" maxlength="72">
+                <input type="password" name="senha" id="senha" <?= $campoErro === 'senha' ? 'autofocus' : '' ?> required minlength="8" maxlength="72">
                 <small class="hint">Mínimo de 8 caracteres, com letras e números.</small>
             </label>
-            <label class="field">
+            <label class="field<?= classeErro($campoErro, 'confirmar_senha') ?>">
                 <span>Confirmar senha</span>
-                <input type="password" name="confirmar_senha" id="confirmar_senha" required minlength="8" maxlength="72">
+                <input type="password" name="confirmar_senha" id="confirmar_senha" <?= $campoErro === 'confirmar_senha' ? 'autofocus' : '' ?> required minlength="8" maxlength="72">
             </label>
 
             <button class="btn" type="submit">Registrar-se</button>
