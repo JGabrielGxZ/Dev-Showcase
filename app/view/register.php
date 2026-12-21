@@ -4,7 +4,7 @@
     // Lê o que o Controller deixou na sessão e já limpa, para aparecer uma vez só
     $erro      = $_SESSION['erro'] ?? '';
     $campoErro = $_SESSION['campo_erro'] ?? '';
-    $antigo    = $_SESSION['antigo'] ?? [];
+    $antigo    = $_SESSION['antigo'  ] ?? [];
     unset($_SESSION['erro'], $_SESSION['campo_erro'], $_SESSION['antigo']);
 
     // Funções pequenas para o HTML ficar limpo

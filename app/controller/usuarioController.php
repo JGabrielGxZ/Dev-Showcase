@@ -43,6 +43,34 @@
             $this->voltarComErro("Não foi possível cadastrar o usuário. Tente novamente", "register", null);
         }
 
+        public function login($email, $senha) {
+            $email = strtolower(trim($email));
+            $senha = trim($senha);
+
+            $_SESSION["antigo"] = ["email" => $email];
+
+            $erro = UsuarioValidator::validarLogin($email, $senha);
+
+            if ($erro !== null) {
+                $this->voltarComErro($erro['mensagem'], "login", $erro['campo']);
+            }
+
+            $usuario = $this->usuarioModel->buscarEmailNoBanco($email);
+
+            if ($usuario && password_verify($senha, $usuario["senha"])) {
+                session_regenerate_id(true);
+                unset($_SESSION["antigo"]);
+                $_SESSION["usuario_id"] = $usuario["id"];
+                $_SESSION["usuario_nome"] = $usuario["nome"];
+                $_SESSION["usuario_nickname"] = $usuario["nickname"];
+                $_SESSION["usuario_email"] = $usuario["email"];
+                header("Location: /Dev-Showcase/app/view/home.php");
+                exit;    
+            }
+
+            $this->voltarComErro("E-mail ou senha estão incorretos!", "login", null);
+        }
+
         private function voltarComErro($mensagem, $pagina, $campo) {
             $_SESSION["erro"] = $mensagem;
             $_SESSION["campo_erro"] = $campo;

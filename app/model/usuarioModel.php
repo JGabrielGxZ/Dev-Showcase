@@ -34,5 +34,12 @@
             $stmt->execute([$email]);
             return $stmt->fetch() !== false;
         }
+
+        public function buscarEmailNoBanco($email) {
+            $sql = "SELECT * FROM usuario WHERE email = ?";
+            $stmt = $this->conn->prepare($sql);
+            $stmt->execute([$email]);
+            return $stmt->fetch();
+        }
     }
 ?>

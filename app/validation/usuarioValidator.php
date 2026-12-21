@@ -105,6 +105,18 @@
             }
 
             return null;
-        }          
+        }
+        
+        public static function validarLogin($email, $senha) {
+            if (empty($email)) {
+                return ["campo"  => "email", "mensagem" => "E-mail não pode ser vazio!"];
+            }
+
+            if (empty($senha)) {
+                return ["campo" => "senha", "mensagem" => "Senha não pode ser vazia!"];
+            }
+
+            return null;
+        }
     }
 ?>

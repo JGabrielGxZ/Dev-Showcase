@@ -14,7 +14,7 @@
             $usuarioController->registrar($_POST['nome'] ?? "", $_POST['nickname'] ?? "", $_POST['email'] ?? "", $_POST['senha'] ?? "", $_POST['confirmar_senha'] ?? "");        
             break;
         case "login":
-            
+            $usuarioController->login($_POST['email']  ?? "", $_POST['senha'] ?? "");
             break;
         default:
             echo "Ação inválida!";
