@@ -25,7 +25,7 @@
 <body>
 <main class="auth">
     <aside class="brand">
-        <a class="logo" href="/Dev-Showcase/">Dev<span>Showcase</span></a>
+        <a class="logo" href="/Dev-Showcase/app/view/landing.php">Dev<span>Showcase</span></a>
         <div>
             <h2>Seu projeto merece ser visto.</h2>
             <p>Publique código, circuitos e experimentos. Receba curtidas e comentários, e leve um link para o seu currículo.</p>
