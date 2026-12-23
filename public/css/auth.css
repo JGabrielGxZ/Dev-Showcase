@@ -52,3 +52,13 @@ a:hover{text-decoration:underline}
 .field.invalido span{color:var(--red)}
 .field.invalido input{border-color:var(--red);background:#FFF8F8}
 .field.invalido input:focus{border-color:var(--red);box-shadow:0 0 0 4px rgba(198,40,40,.15)}
+
+/* Transição vinda da página de apresentação */
+@view-transition{navigation:auto}
+.brand .logo{view-transition-name:logo}
+@keyframes sobe{from{opacity:0;translate:0 22px}to{opacity:1;translate:0 0}}
+@keyframes entraLado{from{opacity:0;translate:-24px 0}to{opacity:1;translate:0 0}}
+.brand h2,.brand p,.mini{animation:entraLado .6s .1s both}
+.brand p{animation-delay:.18s}.mini{animation-delay:.26s}
+.form{animation:sobe .55s .12s both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

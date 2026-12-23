@@ -16,6 +16,8 @@
         case "login":
             $usuarioController->login($_POST['email']  ?? "", $_POST['senha'] ?? "");
             break;
+        case "logout":
+            $usuarioController->logout();
         default:
             echo "Ação inválida!";
             break;

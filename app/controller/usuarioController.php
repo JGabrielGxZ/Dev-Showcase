@@ -71,6 +71,16 @@
             $this->voltarComErro("E-mail ou senha estão incorretos!", "login", null);
         }
 
+        public function logout() {
+            if (session_status() === PHP_SESSION_ACTIVE) {
+                session_unset();
+                session_destroy();
+            }
+            
+            header("Location: /Dev-Showcase/app/view/landing.php");
+            exit;
+        }
+
         private function voltarComErro($mensagem, $pagina, $campo) {
             $_SESSION["erro"] = $mensagem;
             $_SESSION["campo_erro"] = $campo;
